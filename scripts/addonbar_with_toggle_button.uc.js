@@ -16,8 +16,10 @@ var compact_buttons = false; // reduced toolbar height and smaller buttons
 var AddAddonbar = {
   init: function() {
 
-	if (location != 'chrome://browser/content/browser.xhtml')
-      return;
+	if (location != 'chrome://browser/content/browser.xhtml') return;
+    if (document.documentElement.matches(
+      "[mini-window], [taskbartab], [web-extension-popup-window], [popup-window]"
+    )) return;
 	  
 	/* blank tab workaround */
 	try {

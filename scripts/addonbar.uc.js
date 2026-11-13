@@ -20,6 +20,9 @@
 
   function init() {
 	if (location != "chrome://browser/content/browser.xhtml") return;
+    if (document.documentElement.matches(
+      "[mini-window], [taskbartab], [web-extension-popup-window], [popup-window]"
+    )) return;
 	// toolbar
 	try {
 	  let bar = document.getElementById("addonbar");
